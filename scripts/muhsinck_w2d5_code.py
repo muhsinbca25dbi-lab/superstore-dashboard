@@ -13,7 +13,7 @@ st.set_page_config(
 @st.cache_data(ttl=600)
 def load_data():
     return pd.read_csv(
-        r"C:\Users\msham\OneDrive\Documents\OJT\Project4.1\Data\superstore_clean.csv",
+        r"Data/cleaned_superstore.csv",
         parse_dates=["order_date", "ship_date"]
     )
 
@@ -41,8 +41,8 @@ with st.sidebar:
 
     selected_regions = st.multiselect(
         "Region",
-        options=sorted(df["Region"].unique()),
-        default=sorted(df["Region"].unique())
+        options=sorted(df["region"].unique()),
+        default=sorted(df["region"].unique())
     )
 
     selected_years = st.multiselect(
@@ -62,7 +62,7 @@ with st.sidebar:
     )
 
 filtered = df[
-    (df["Region"].isin(selected_regions)) &
+    (df["region"].isin(selected_regions)) &
     (df["order_year"].isin(selected_years))
 ]
 
@@ -325,14 +325,14 @@ with tab3:
     st.subheader("Sales by Region")
 
     region_profit = (
-        filtered.groupby("Region")["profit"]
+        filtered.groupby("region")["profit"]
           .sum()
           .reset_index()
     )
 
     fig = px.pie(
         region_profit,
-        names="Region",
+        names="region",
         values="profit",
         hole=0.4,
         title="Region Share of Total Profit"
@@ -375,7 +375,7 @@ with tab4:
     sales_arr = filtered["sales"].values
     z_scores = (sales_arr - sales_arr.mean()) / sales_arr.std()
     outlier_mask = np.abs(z_scores) > 3
-    outlier_rows = filtered[outlier_mask][["order_id", "order_date", "sales", "profit", "Region"]]
+    outlier_rows = filtered[outlier_mask][["order_id", "order_date", "sales", "profit", "region"]]
     outlier_n = len(outlier_rows)
 
     if outlier_n > 0:
@@ -402,5 +402,5 @@ max_year = filtered["order_year"].max()
 st.caption(
     f"Showing {row_count:,} rows • "
     f"{min_year}–{max_year} • "
-    f"Built by Muhammed Shamvail"
+    f"Built by muhsin ck"
 )
